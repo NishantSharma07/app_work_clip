@@ -1,0 +1,45 @@
+GET http://localhost:5003/
+
+###
+POST http://localhost:5003/auth/register
+Content-Type: application/json
+
+{
+  "username": "gilgamesh@gmail.com",
+  "password": "23123123"
+}
+
+###
+POST http://localhost:5003/auth/login
+Content-Type: application/json
+
+{
+  "username": "gilgamesh@gmail.com",
+  "password": "23123123"
+}
+
+###
+GET http://localhost:5003/todos
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzk2NjgwNTk4LCJleHAiOjE3OTY3NjY5OTh9.pbgYOh4a-nFcEFlH60klnyarO1kfwO91WQv2pUvg6o0
+
+###
+POST http://localhost:5003/todos
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzk2NjgwNTk4LCJleHAiOjE3OTY3NjY5OTh9.pbgYOh4a-nFcEFlH60klnyarO1kfwO91WQv2pUvg6o0
+Content-Type: application/json
+
+{
+  "task": "finish coding the project"
+}
+
+### Update a todo PUT /TODOS/:ID (protected)
+PUT http://localhost:5003/todos/2?page=4
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzk2NjgwNTk4LCJleHAiOjE3OTY3NjY5OTh9.pbgYOh4a-nFcEFlH60klnyarO1kfwO91WQv2pUvg6o0
+Content-Type: application/json
+
+{
+    "completed": 1
+}
+
+### Delete a todo DELETE /TODOS/:ID (protected)
+DELETE http://localhost:5003/todos/2
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzk2NjgwNTk4LCJleHAiOjE3OTY3NjY5OTh9.pbgYOh4a-nFcEFlH60klnyarO1kfwO91WQv2pUvg6o0
